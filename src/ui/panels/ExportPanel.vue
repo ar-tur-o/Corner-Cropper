@@ -5,6 +5,7 @@ import { exportLayout, layoutAtScale, pageRatio } from '../../state/photo';
 import { FORMATS, MARGIN_CONTENTS, SCALES, settings } from '../../state/settings';
 import { ui } from '../../state/ui';
 import { downloadOutput } from '../composables/preview';
+import { canSave } from '../composables/saving';
 
 const output = settings.output;
 
@@ -120,8 +121,9 @@ const format = computed(() => FORMATS.find((each) => each.id === output.format)!
       </p>
     </fieldset>
 
-    <button class="primary block" :disabled="!exportLayout || !!ui.busy" data-testid="download" @click="downloadOutput">
+    <button class="primary block" :disabled="!exportLayout || !!ui.busy || !canSave" data-testid="download" @click="downloadOutput">
       Download {{ format.label }}
     </button>
+    <p v-if="!canSave" class="help after-button">Downloads aren't available in this viewer.</p>
   </section>
 </template>

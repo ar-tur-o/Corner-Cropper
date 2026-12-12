@@ -61,3 +61,4 @@ input[type=color]:disabled { opacity: 0.4; cursor: not-allowed; }
 .segmented.wide button { flex: 1; min-height: 36px; font-size: 14px; }
 .stack-buttons { display: grid; gap: 4px; }
 .ai-note { margin: 24px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.help.after-button { margin: 8px 0 0 !important; }
