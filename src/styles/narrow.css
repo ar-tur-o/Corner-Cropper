@@ -1,0 +1,10 @@
+/* Narrow windows (LAYOUT.narrowMaxWidth). App.vue sets .narrow from the same query the code uses,
+   so CSS and code always agree.
+   The canvas fills the work area, as on wide windows, and the sidebar is a frosted sheet over its
+   bottom (LAYOUT.sheet): flush with the sides and the bottom, its top corners rounded. Closing it
+   uncovers the whole canvas; the sidebar button top right opens and closes it. */
+.app.narrow .work .side.sheet { position: absolute; z-index: 4; inset: auto 0 0 0; width: auto; height: calc(100% * var(--sheet-share));
+  border-width: 1px 0 0; border-radius: var(--float-radius) var(--float-radius) 0 0; box-shadow: 0 -2px 12px rgb(0 0 0 / 0.08); }
+.app.narrow .bar { gap: 8px; }
+.app.narrow .bar h1 { font-size: 15px; }
+.app.narrow .step { padding: 6px 6px; }

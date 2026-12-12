@@ -1,0 +1,63 @@
+/* Sidebar */
+.side { position: relative; display: flex; flex-direction: column; overflow: hidden; }
+.side-body { flex: 1; min-height: 0; overflow-y: auto; padding: 16px; }
+.side-close + .side-body .panel > h2:first-child, .side-close + .side-body .panel-head { padding-right: 32px; }  /* clear of the × */
+/* Floating: over the right of the canvas. Opening, closing or resizing it never moves the canvas. */
+.work .side { position: absolute; z-index: 4; top: var(--float-gap); right: var(--float-gap); bottom: var(--float-gap); width: var(--side-w, 340px); }
+/* Panel anatomy, top to bottom: title (with a count or subtitle), plain-text instructions,
+   content with help under each field, status callouts, then the button to the next step. */
+.panel h2 { font-size: 18px; margin: 0 0 8px; letter-spacing: -0.01em; }
+.panel-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.panel-head h2 { margin: 0; }
+.subtitle { color: var(--muted); font-size: 14px; }
+.panel p { margin: 0 0 12px; }
+.panel > p:not([class]) { font-size: 14px; }
+.muted { color: var(--muted); }
+/* Help: one or two lines directly under the field or list it explains */
+.help { font-size: 13px; color: var(--muted); margin: -4px 0 12px !important; }
+.help.error { color: var(--danger); }
+/* Callouts are for status only: info, success, warning, error */
+.callout { margin: 12px 0 !important; padding: 8px 12px; border-radius: 6px; font-size: 13px; background: var(--soft); border-left: 3px solid var(--muted); }
+.callout b { display: block; margin-bottom: 2px; font-size: 14px; }
+.callout.success { border-left-color: var(--teal); }
+.callout.success::before { content: '✓ '; color: var(--teal); }
+.callout.warning { background: var(--warn-soft); border-left-color: var(--warn-line); }
+.callout.error { background: color-mix(in srgb, var(--danger) 10%, var(--panel)); border-left-color: var(--danger); }
+.drop-card .callout { text-align: left; }
+.empty-state { text-align: center; color: var(--muted); font-size: 13px; padding: 16px 10px !important; margin: 0 0 12px !important; border: 1px dashed var(--line); border-radius: 6px; cursor: default; }
+td.empty-state { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+.plan { padding-left: 20px; margin: 0; font-size: 14px; }
+.plan li { margin-bottom: 8px; }
+
+/* A group of related options, with a legend */
+.group { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px 12px; margin: 0 0 14px; }
+.group legend { font-weight: 600; padding: 0 4px; font-size: 14px; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-bottom: 10px; }
+label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+/* A slider with its number beside it */
+.slider { display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 10px; align-items: center; margin-bottom: 10px; }
+.slider input[type=range] { width: 100%; accent-color: var(--teal); }
+/* Facts worked out from the photo: term on the left, value on the right */
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; margin: 0 0 12px; font-size: 13px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; text-align: right; }
+/* The straightened page, small, beside the crop */
+.thumb { display: grid; place-items: center; margin: 0 0 12px; padding: 10px; background: var(--bed); border-radius: 8px; }
+.thumb canvas { display: block; max-width: 100%; max-height: 280px; box-shadow: 0 1px 6px rgb(0 0 0 / 0.18); }
+.group > label + .pair, .group > label + .help { margin-top: 8px !important; }
+.group > .help:last-child { margin-bottom: 0 !important; }
+.option-head { display: flex; align-items: center; justify-content: space-between; min-height: 30px; margin-bottom: 4px; font-size: 13px; color: var(--muted); }
+.fill-row { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.fill-row label.check { margin: 0; }
+input[type=color] { width: 36px; height: 28px; padding: 1px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); cursor: pointer; }
+input[type=color]:disabled { opacity: 0.4; cursor: not-allowed; }
+.link-toggle { min-height: 30px; padding: 2px 10px; font-size: 13px; }
+.link-toggle.on { background: var(--accent-soft); border-color: var(--accent); }
+.segmented { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.segmented button { border: 0; border-radius: 0; min-height: 30px; padding: 4px 12px; font-size: 13px; background: none; }
+.segmented button.on { background: var(--ink); color: var(--bg); }
+.segmented.wide { display: flex; margin: 0 0 12px; }
+.segmented.wide button { flex: 1; min-height: 36px; font-size: 14px; }
+.stack-buttons { display: grid; gap: 4px; }
+.ai-note { margin: 24px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }

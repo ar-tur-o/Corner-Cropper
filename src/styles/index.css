@@ -1,0 +1,7 @@
+/* The stylesheet, in cascade order. Layout sizes (--float-gap, --side-w, ...) come from
+   src/config/layout.ts, which sets them on <html> before the app mounts. */
+@import './base.css';
+@import './frame.css';
+@import './sidebar.css';
+@import './dialog.css';
+@import './narrow.css';
